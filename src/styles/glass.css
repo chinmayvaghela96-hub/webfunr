@@ -1,0 +1,51 @@
+/* ──────────────────────────────────────────────
+   WebFurn — Glass Design Tokens
+   Reusable CSS custom properties for the
+   luxury glassmorphism design language.
+   ────────────────────────────────────────────── */
+
+:root {
+  /* ── Surface Colors ── */
+  --glass-bg-light: rgba(255, 255, 255, 0.08);
+  --glass-bg-medium: rgba(255, 255, 255, 0.12);
+  --glass-bg-heavy: rgba(255, 255, 255, 0.18);
+
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-border-strong: rgba(255, 255, 255, 0.25);
+
+  --glass-text-overlay: rgba(0, 0, 0, 0.15);
+
+  /* ── Blur Radii ── */
+  --glass-blur-light: 8px;
+  --glass-blur-medium: 16px;
+  --glass-blur-heavy: 24px;
+
+  /* ── Shadows ── */
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --glass-shadow-elevated: 0 16px 48px rgba(0, 0, 0, 0.18);
+
+  /* ── Brand Palette ── */
+  --wf-indigo: #1a1a2e;
+  --wf-indigo-deep: #0f0f1a;
+  --wf-gold: #c9a96e;
+  --wf-gold-light: #e2c992;
+  --wf-cream: #f5f0eb;
+  --wf-warm-gray: #a0896c;
+  --wf-charcoal: #2c2c2c;
+
+  /* ── Gradient Mesh Colors ── */
+  --mesh-1: #667eea;
+  --mesh-2: #764ba2;
+  --mesh-3: #f093fb;
+  --mesh-4: #c9a96e;
+
+  /* ── Typography ── */
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Inter", sans-serif;
+
+  /* ── Timing ── */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+}

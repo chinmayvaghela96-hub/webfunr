@@ -1,0 +1,45 @@
+Clear requirements — let me update all four files to match your real backend exactly.
+
+Edited client.ts
+Edited products.ts
+Edited design-briefs.ts
+Edited rooms.ts
+Edited index.ts
+
+Now update the hooks to match the new API signatures:
+
+Edited use-data.ts
+
+Now build:
+
+Ran command: `npm run build`
+Used tool: schedule
+
+Waiting for build...
+
+**Build passes clean** ✅ — zero errors. Let me update the env template too:
+
+Edited .env.example
+
+Done. Here's the updated API layer matching your real backend:
+
+### Updated Endpoint Table
+
+| Method | Full Path | Body / Params | Service Function |
+|--------|-----------|---------------|------------------|
+| `GET` | `/api/v1/catalog/products` | `?room_type=&category=` | `fetchProducts()` |
+| `POST` | `/api/v1/ai/design-brief` | JSON: `room_type`, `room_size`, `style`, `budget`, `currency`, `location?`, `household_needs?`, `must_haves[]`, `avoid[]`, `constraints?` | `generateDesignBrief()` |
+| `POST` | `/api/v1/room3d/scans/analyze` | multipart/form-data: `files`, `room_type`, `style`, `budget`, `currency` | `submitRoomScan()` |
+
+### What changed
+- **[client.ts](file:///d:/webfunr/src/lib/api/client.ts)** — env var now points at server root; `/api/v1` appended automatically
+- **[products.ts](file:///d:/webfunr/src/lib/api/products.ts)** — single `GET /catalog/products` with `room_type` & `category` query params; removed `getById`
+- **[design-briefs.ts](file:///d:/webfunr/src/lib/api/design-briefs.ts)** — single `POST /ai/design-brief` with exact request body; removed all GET endpoints
+- **[rooms.ts](file:///d:/webfunr/src/lib/api/rooms.ts)** — single `POST /room3d/scans/analyze` with multipart FormData; removed all GET endpoints
+- **[index.ts](file:///d:/webfunr/src/lib/api/index.ts)** & **[use-data.ts](file:///d:/webfunr/src/hooks/use-data.ts)** — updated to match
+
+### To connect
+```bash
+# .env.local
+NEXT_PUBLIC_API_BASE_URL=http://192.168.x.x:8000
+```

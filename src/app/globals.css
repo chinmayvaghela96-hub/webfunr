@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@import "../styles/glass.css";
+
+/* ──────────────────────────────────────────────
+   WebFurn — Global Styles
+   Tailwind v4 theme overrides + glass utilities
+   ────────────────────────────────────────────── */
+
+@theme inline {
+  --color-background: var(--wf-indigo-deep);
+  --color-foreground: var(--wf-cream);
+
+  --color-wf-indigo: var(--wf-indigo);
+  --color-wf-indigo-deep: var(--wf-indigo-deep);
+  --color-wf-gold: var(--wf-gold);
+  --color-wf-gold-light: var(--wf-gold-light);
+  --color-wf-cream: var(--wf-cream);
+  --color-wf-warm-gray: var(--wf-warm-gray);
+  --color-wf-charcoal: var(--wf-charcoal);
+
+  --color-mesh-1: var(--mesh-1);
+  --color-mesh-2: var(--mesh-2);
+  --color-mesh-3: var(--mesh-3);
+  --color-mesh-4: var(--mesh-4);
+
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-heading);
+}
+
+/* ── Base Reset ── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--wf-indigo-deep);
+  color: var(--wf-cream);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* ── Glass Utilities ── */
+
+.glass-panel {
+  background: var(--glass-bg-medium);
+  backdrop-filter: blur(var(--glass-blur-medium));
+  -webkit-backdrop-filter: blur(var(--glass-blur-medium));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transform: translateZ(0); /* GPU acceleration */
+}
+
+.glass-card {
+  background: var(--glass-bg-light);
+  backdrop-filter: blur(var(--glass-blur-heavy));
+  -webkit-backdrop-filter: blur(var(--glass-blur-heavy));
+  border: 1px solid var(--glass-border);
+  border-radius: 1.5rem;
+  box-shadow: var(--glass-shadow);
+  transform: translateZ(0);
+}
+
+.glass-card-elevated {
+  background: var(--glass-bg-heavy);
+  backdrop-filter: blur(var(--glass-blur-heavy));
+  -webkit-backdrop-filter: blur(var(--glass-blur-heavy));
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 1.5rem;
+  box-shadow: var(--glass-shadow-elevated);
+  transform: translateZ(0);
+}
+
+/* ── Text Overlay (Legibility on Glass) ── */
+
+.glass-text-overlay {
+  position: relative;
+}
+
+.glass-text-overlay::before {
+  content: "";
+  position: absolute;
+  inset: -0.5rem -0.75rem;
+  background: var(--glass-text-overlay);
+  border-radius: 0.75rem;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ── Striped Loading Pattern ── */
+
+.striped-bg {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(255, 255, 255, 0.03) 10px,
+    rgba(255, 255, 255, 0.03) 20px
+  );
+}
+
+/* ── Liquid Glass Shimmer ── */
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.glass-shimmer {
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* ── Mesh Gradient Blob Animation ── */
+
+@keyframes float-blob {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  50% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+  75% {
+    transform: translate(50px, 30px) scale(1.05);
+  }
+}
+
+.animate-float-blob {
+  animation: float-blob 20s ease-in-out infinite;
+}
+
+.animate-float-blob-delayed {
+  animation: float-blob 25s ease-in-out infinite;
+  animation-delay: -5s;
+}
+
+.animate-float-blob-slow {
+  animation: float-blob 30s ease-in-out infinite;
+  animation-delay: -10s;
+}
+
+/* ── Glow Button ── */
+
+.glow-button {
+  position: relative;
+  overflow: hidden;
+  transition: all var(--duration-normal) var(--ease-out-expo);
+}
+
+.glow-button::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(
+    135deg,
+    var(--wf-gold),
+    var(--wf-gold-light),
+    var(--wf-gold)
+  );
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-out-expo);
+  filter: blur(12px);
+}
+
+.glow-button:hover::after {
+  opacity: 0.6;
+}
+
+/* ── Scrollbar ── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ── Selection ── */
+
+::selection {
+  background: var(--wf-gold);
+  color: var(--wf-indigo-deep);
+}
